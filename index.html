@@ -3,141 +3,451 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - ไก่ย่าง</title>
+    <title>คู่มือการออกแบบตารางฝึกวิ่งฮาล์ฟมาราธอน (Half Marathon Training Guide)</title>
     <style>
-        /* ตั้งค่าพื้นฐาน */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --info-bg: #eff6ff;
+            --info-border: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            background-color: #f4f7f6;
-            color: #333;
         }
 
-        /* ส่วนหัวของเว็บ (Header) */
-        header {
-            background-color: #2c3e50;
-            color: #ffffff;
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
             text-align: center;
-            padding: 3rem 1rem;
+            padding: 80px 20px;
         }
 
-        header h1 {
-            margin: 0;
+        .header h1 {
             font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
         }
 
-        header p {
-            margin: 5px 0 0;
+        .header p {
             font-size: 1.2rem;
-            color: #1abc9c;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 300;
         }
 
-        /* ส่วนจัดวางเนื้อหาหลัก */
         .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
-        /* กล่องเนื้อหา */
-        .card {
-            background: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            text-align: center;
+        .section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            margin-bottom: 35px;
+            border: 1px solid var(--border);
         }
 
-        /* ช่องสำหรับใส่รูปโปรไฟล์ */
-        .profile-placeholder {
-            width: 150px;
-            height: 150px;
-            background-color: #e0e0e0;
-            border-radius: 50%;
-            margin: 0 auto 1.5rem;
+        h2 {
+            color: var(--primary);
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--accent);
+            padding-left: 15px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: #7f8c8d;
-            font-weight: bold;
-            border: 4px solid #ecf0f1;
         }
 
-        /* ส่วนความสนใจ */
-        .hobbies {
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .info-box {
+            background-color: var(--info-bg);
+            border-left: 4px solid var(--info-border);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 25px;
+        }
+
+        .info-box h4 {
+            color: #1d4ed8;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card.accent-card {
+            border-top-color: var(--accent);
+        }
+
+        .card.blue-card {
+            border-top-color: var(--info-border);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
             text-align: left;
-            margin-top: 2rem;
-            background-color: #f9fbfb;
-            padding: 1.5rem;
-            border-left: 4px solid #1abc9c;
-            border-radius: 4px;
         }
 
-        .hobbies ul {
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--primary-light);
+            color: white;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .rules-list {
             list-style-type: none;
-            padding: 0;
-            margin: 0;
+            margin-top: 20px;
         }
 
-        .hobbies li {
-            margin-bottom: 0.5rem;
+        .rules-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
         }
 
-        /* ส่วนติดต่อ */
-        .contact {
-            background-color: #ecf0f1;
-            padding: 2rem;
-            border-radius: 10px;
-            text-align: center;
+        .rules-list li strong {
+            color: var(--primary);
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
         }
 
-        .contact a {
-            color: #2c3e50;
-            text-decoration: none;
+        .rules-list li::before {
+            content: "➔";
+            position: absolute;
+            left: 5px;
+            top: 2px;
+            color: var(--accent);
             font-weight: bold;
-            transition: color 0.3s;
+            font-size: 1.1rem;
         }
 
-        .contact a:hover {
-            color: #1abc9c;
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2);
+        }
+
+        .cta-section h2 {
+            color: white;
+            border: none;
+            padding: 0;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+
+        .cta-section p {
+            color: #ffedd5;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: var(--accent-hover);
+            padding: 16px 40px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            background-color: #fffaf7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border);
+            margin-top: 80px;
+            background-color: #f1f5f9;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 60px 20px; }
+            .header h1 { font-size: 2rem; }
+            .section { padding: 25px; }
+            th, td { padding: 12px 15px; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>ไก่ย่าง</h1>
-        <p>Data Analyst</p>
-    </header>
+    <div class="header">
+        <h1>คู่มือการออกแบบตารางฝึกวิ่งฮาล์ฟมาราธอน</h1>
+        <p>ก้าวสู่ระยะทาง 21.1 กิโลเมตรอย่างมั่นคง ปลอดภัย และมีประสิทธิภาพ ด้วยการวางแผนซ้อมที่เป็นระบบ</p>
+    </div>
 
     <div class="container">
-        <!-- ส่วนแนะนำตัว -->
-        <div class="card">
-            <div class="profile-placeholder">
-                [ รูปโปรไฟล์ ]
-            </div>
-            <h2>เกี่ยวกับฉัน</h2>
-            <p>สวัสดีครับ ผมเป็น Data Analyst ที่ชื่นชอบในการค้นหาความหมายที่ซ่อนอยู่ในตัวเลขและข้อมูล เพื่อนำมาใช้วิเคราะห์และต่อยอดให้เกิดประโยชน์สูงสุด</p>
+        
+        <div class="section">
+            <h2>5 องค์ประกอบสำคัญของตารางฝึก (Core Workouts)</h2>
+            <p>การฝึกซ้อมที่มีประสิทธิภาพไม่ใช่การวิ่งให้เร็วหรือไกลที่สุดในทุกๆ วัน แต่เป็นการผสมผสานรูปแบบการซ้อมที่หลากหลายเพื่อสร้างความทนทานและความแข็งแกร่งควบคู่กันไป</p>
             
-            <div class="hobbies">
-                <h3>ความสนใจและงานอดิเรก</h3>
-                <ul>
-                    <li>🎸 การเล่นกีตาร์</li>
-                    <li>การดูฟุตบอล</li>
-                </ul>
+            <div class="grid">
+                <div class="card">
+                    <h3>1. Easy Run (วิ่งสบาย / โซน 2)</h3>
+                    <p>วิ่งในระดับความเหนื่อยที่ยังพูดคุยได้เป็นประโยค คิดเป็น 70-80% ของระยะทางรวมต่อสัปดาห์ เพื่อสร้างระบบหายใจและฐานความทนทาน (Aerobic Base)</p>
+                </div>
+                <div class="card">
+                    <h3>2. Long Run (วิ่งยาว)</h3>
+                    <p>หัวใจสำคัญของการจบฮาล์ฟมาราธอน จัดในวันหยุดเพื่อค่อยๆ เพิ่มระยะทางสัปดาห์ละ 1-2 กม. ให้ร่างกายและจิตใจคุ้นเคยกับระยะทางไกล</p>
+                </div>
+                <div class="card">
+                    <h3>3. Speed Work / Tempo</h3>
+                    <p>ซ้อมสัปดาห์ละ 1 วัน เพื่อพัฒนาความเร็วและขยับขีดจำกัดความเหนื่อย (Lactate Threshold) ช่วยให้วิ่งในความเร็วเป้าหมายได้นานขึ้นโดยไม่ล้า</p>
+                </div>
+                <div class="card accent-card">
+                    <h3>4. Strength Training</h3>
+                    <p>การเสริมสร้างกล้ามเนื้อแกนกลางลำตัวและช่วงล่างเพื่อลดอาการบาดเจ็บ สามารถจัดเวลาไปเข้าฟิตเนสเพื่อเล่นเวทเทรนนิ่งหลังเลิกงานได้อย่างสะดวก</p>
+                </div>
+                <div class="card accent-card">
+                    <h3>5. Rest Day (วันพักผ่อน)</h3>
+                    <p>ร่างกายจะซ่อมแซมและแข็งแรงขึ้นในวันที่พักผ่อนอย่างเต็มที่ ควรจัดวันพักอย่างน้อย 1-2 วันต่อสัปดาห์เพื่อหลีกเลี่ยงการ Overlearning หรือบาดเจ็บ</p>
+                </div>
             </div>
         </div>
 
-        <!-- ส่วนช่องทางการติดต่อ -->
-        <div class="contact">
-            <h2>ช่องทางการติดต่อ</h2>
-            <p>อีเมล: <a href="mailto:hello@example.com">hello@example.com</a></p>
-            <p>LinkedIn: <a href="#">linkedin.com/in/gaiyang</a></p>
+        <div class="section">
+            <h2>เจาะลึกเรื่อง Pace และตัวชี้วัดการวิ่ง (Running Metrics)</h2>
+            <p>วิทยาศาสตร์การกีฬาช่วยให้เราพัฒนาได้อย่างแม่นยำ นี่คือภาษาและตัวเลขสำคัญที่นักวิ่งทุกคนต้องทำความเข้าใจ:</p>
+            
+            <div class="info-box">
+                <h4>⏱️ Pace (เพซ) คืออะไร?</h4>
+                <p>เพซ คือ <strong>เวลาที่ใช้ในการวิ่งระยะทาง 1 กิโลเมตร</strong> มีหน่วยเป็น (นาที : วินาที ต่อกิโลเมตร) เช่น หากวิ่งด้วย "เพซ 6:30" หมายถึง ในระยะทาง 1 กิโลเมตร จะใช้เวลาวิ่งไป 6 นาที 30 วินาที การใช้เพซช่วยให้นักวิ่งคำนวณเวลาเข้าเส้นชัยและเฉลี่ยแรงได้คงที่กว่าการดูความเร็วแบบรถยนต์</p>
+            </div>
+
+            <div class="grid">
+                <div class="card blue-card">
+                    <h3>🏃‍♂️ ระดับของเพซในการซ้อม</h3>
+                    <p><strong>Easy Pace:</strong> วิ่งสบายๆ ช้ากว่าวันแข่ง 1-1.5 นาที เพื่อสะสมระยะ<br>
+                       <strong>Race Pace:</strong> ความเร็วเป้าหมายที่จะรักษาตลอด 21.1 กม.<br>
+                       <strong>Tempo Pace:</strong> เพซเหนื่อยตึงๆ ขยับขีดจำกัดความอึด</p>
+                </div>
+                <div class="card blue-card">
+                    <h3>🔄 Cadence (รอบขา)</h3>
+                    <p>คือจำนวนก้าววิ่งต่อ 1 นาที (หน่วย SPM) นักวิ่งควรตั้งเป้าหมายให้อยู่ที่ประมาณ <strong>170-180 ก้าวต่อนาที</strong> การซอยรอบขาให้ถี่ขึ้นจะช่วยลดแรงกระแทกย้อนกลับสู่หัวเข่าและข้อเท้า ช่วยลดการบาดเจ็บได้ดี</p>
+                </div>
+                <div class="card blue-card">
+                    <h3>❤️ Heart Rate Zones</h3>
+                    <p><strong>Zone 2 (Endurance):</strong> หัวใจเต้น 60-70% เป็นโซนหลักในการซ้อมฮาล์ฟมาราธอน ช่วยสร้างความแข็งแรงให้ปอดและหัวใจ<br>
+                       <strong>Zone 4 (Threshold):</strong> หัวใจเต้น 80-90% ใช้ซ้อมทำความเร็วให้ร่างกายทนกรดแลคติก</p>
+                </div>
+                <div class="card blue-card">
+                    <h3>📊 RPE (ระดับความเหนื่อย)</h3>
+                    <p>ประเมินความเหนื่อยด้วยความรู้สึกของตัวเอง (สเกล 1-10)<br>
+                       <strong>ระดับ 3-4:</strong> เหนื่อยสบาย พูดเป็นประโยคได้ (Easy Run)<br>
+                       <strong>ระดับ 7-8:</strong> เหนื่อยหอบ พูดได้เป็นคำๆ (Tempo Run)</p>
+                </div>
+            </div>
         </div>
+
+        <div class="section">
+            <h2>ตัวอย่างโครงสร้างตารางซ้อมรายสัปดาห์ (10-12 สัปดาห์)</h2>
+            <p>นี่คือแนวทางการจัดตารางซ้อมใน 1 สัปดาห์ เพื่อให้เห็นภาพการกระจายความหนัก-เบาของการฝึกซ้อมอย่างเหมาะสม</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>วัน</th>
+                            <th>ประเภทการฝึกซ้อม</th>
+                            <th>จุดประสงค์หลัก</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>จันทร์</strong></td>
+                            <td>พัก (Rest Day) หรือ Cross-Training</td>
+                            <td>ฟื้นฟูร่างกายจากการวิ่งยาว / เสริมกล้ามเนื้อส่วนอื่น</td>
+                        </tr>
+                        <tr>
+                            <td><strong>อังคาร</strong></td>
+                            <td>Easy Run (5-8 กม.)</td>
+                            <td>สร้างฐานความทนทานในระดับเบาเบาสบาย</td>
+                        </tr>
+                        <tr>
+                            <td><strong>พุธ</strong></td>
+                            <td>Speed Work / Tempo หรือ Strength Training</td>
+                            <td>เพิ่มความเร็วและสร้างความแข็งแกร่งให้กล้ามเนื้อขา</td>
+                        </tr>
+                        <tr>
+                            <td><strong>พฤหัสบดี</strong></td>
+                            <td>Easy Run (5-8 กม.)</td>
+                            <td>รักษาระดับความฟิตของระบบไหลเวียนโลหิต</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ศุกร์</strong></td>
+                            <td>พัก (Rest Day)</td>
+                            <td>เตรียมสภาพร่างกายให้พร้อมที่สุดก่อนวันวิ่งยาว</td>
+                        </tr>
+                        <tr>
+                            <td><strong>เสาร์</strong></td>
+                            <td>Long Run (เริ่มจาก 8 กม. และทยอยเพิ่มขึ้น)</td>
+                            <td>จำลองวันแข่ง ฝึกความทนทานของร่างกายและจิตใจ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>อาทิตย์</strong></td>
+                            <td>Active Recovery (เดิน หรือ โยคะเบาๆ)</td>
+                            <td>ช่วยคลายกรดแลคติกและยืดเหยียดกล้ามเนื้อล้า</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>กฎเหล็กในการออกแบบตารางฝึกซ้อม</h2>
+            <p>เพื่อการพัฒนาที่ยั่งยืนและปลอดภัย นักวิ่งทุกคนควรยึดหลักเกณฑ์สำคัญ 3 ประการนี้:</p>
+            
+            <ul class="rules-list">
+                <li>
+                    <strong>กฎ 10% (The 10% Rule)</strong>
+                    ไม่เพิ่มระยะทางรวมในแต่ละสัปดาห์เกิน 10% จากสัปดาห์ก่อนหน้า เพื่อให้ข้อต่อและกล้ามเนื้อค่อยๆ ปรับตัว
+                </li>
+                <li>
+                    <strong>ซ้อมแผนโภชนาการ (Fueling Strategy)</strong>
+                    ใช้โอกาสในวันวิ่งยาว (Long Run) ทดลองกินเจลพลังงานและเกลือแร่ที่จะใช้จริงในวันแข่ง เพื่อเช็กระบบทางเดินอาหารและป้องกันอาการจุก
+                </li>
+                <li>
+                    <strong>การลดระยะก่อนแข่ง (Tapering)</strong>
+                    ในช่วง 1-2 สัปดาห์สุดท้ายก่อนวันจริง ให้ลดระยะทางรวมลงเพื่อให้ร่างกายได้ฟื้นฟูเต็มที่สะสมความสดชื่นไว้ใช้ในวันแข่ง
+                </li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>สิ่งที่ควรรู้เพิ่มเติม (Additional Tips for Success)</h2>
+            <p>นอกจากการมีตารางซ้อมที่ดีแล้ว การเตรียมตัวในด้านอื่นๆ ก็ส่งผลต่อความสำเร็จในระยะ 21.1 กิโลเมตรเช่นกัน:</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>💧 การดื่มน้ำ (Hydration)</h3>
+                    <p>อย่ารอให้รู้สึกกระหายน้ำ ค่อยๆ จิบน้ำทุกๆ 2-3 กิโลเมตร หรือทุกจุดรับน้ำ และควรฝึกหยิบแก้วกระดาษดื่มขณะวิ่งในช่วงการซ้อม Long Run</p>
+                </div>
+                <div class="card">
+                    <h3>👟 อุปกรณ์และเสื้อผ้า</h3>
+                    <p><strong>"อย่าลองของใหม่ในวันแข่ง"</strong> ห้ามใส่รองเท้าคู่ใหม่แกะกล่อง หรือเสื้อผ้าที่ไม่เคยใส่ซ้อมไกลๆ ลงแข่งเด็ดขาด เพื่อป้องกันปัญหารองเท้ากัดและรอยเสียดสี (Chafing) ตามข้อพับ</p>
+                </div>
+                <div class="card">
+                    <h3>⏱️ กลยุทธ์การคุมความเร็ว (Pacing)</h3>
+                    <p>ข้อผิดพลาดคลาสสิกคือการ "ออกตัวแรง" ตามฝูงชน ให้วิ่งด้วยเพซ (Pace) ที่ซ้อมมา หรือใช้กลยุทธ์ Negative Split (วิ่งครึ่งหลังให้เร็วกว่าครึ่งแรกเล็กน้อย) จะช่วยให้จบสวยและไม่ทรมาน</p>
+                </div>
+                <div class="card">
+                    <h3>💤 การนอนหลับ (Sleep & Recovery)</h3>
+                    <p>การนอนหลับให้เพียงพอสำคัญมาก โดยเฉพาะ <strong>"คืนก่อนคืนวันแข่ง" (2 คืนก่อนแข่ง)</strong> เพราะคืนก่อนแข่งจริงนักวิ่งส่วนใหญ่มักจะตื่นเต้นจนหลับๆ ตื่นๆ อยู่แล้ว</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>พร้อมทดสอบความเข้าใจของคุณหรือยัง?</h2>
+            <p>หลังจากได้เรียนรู้หลักการออกแบบตารางฝึกและตัวชี้วัดการวิ่งแล้ว มาลองทำแบบฝึกหัดเพื่อวัดระดับความเข้าใจกัน!</p>
+            <a href="https://share.gemini.google/UkbQCxSixgcE" target="_blank" class="btn">เริ่มทำแบบฝึกหัดทบทวนความรู้</a>
+        </div>
+
     </div>
+
+    <footer>
+        <p>© 2026 คู่มือการออกแบบตารางฝึกวิ่งฮาล์ฟมาราธอนสากล • สนับสนุนการวิ่งอย่างปลอดภัยและสุขภาพดี</p>
+    </footer>
 
 </body>
 </html>
