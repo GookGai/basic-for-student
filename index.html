@@ -3,451 +3,393 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>คู่มือการออกแบบตารางฝึกวิ่งฮาล์ฟมาราธอน (Half Marathon Training Guide)</title>
+    <title>ใบความรู้: ยุววิศวกรกังหันลม (เนื้อหาเต็ม + Interactive)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap');
-        
         :root {
-            --primary: #0f172a;
-            --primary-light: #1e293b;
-            --accent: #f97316;
-            --accent-hover: #ea580c;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #334155;
-            --text-light: #64748b;
-            --border: #e2e8f0;
-            --info-bg: #eff6ff;
-            --info-border: #3b82f6;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+            --pink-primary: #d48c9e;   
+            --pink-light: #fbebf0;     
+            --pink-hover: #bd7385;     
+            --gray-dark: #4a4a4a;      
+            --gray-medium: #7f8c8d;    
+            --gray-bg: #f4f4f6;        
+            --white: #ffffff;
         }
 
         body {
             font-family: 'Sarabun', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
+            background-color: var(--gray-bg);
+            color: var(--gray-dark);
             line-height: 1.7;
-            padding: 0;
-        }
-
-        .header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            color: white;
-            text-align: center;
-            padding: 80px 20px;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            letter-spacing: -0.5px;
-        }
-
-        .header p {
-            font-size: 1.2rem;
-            color: #cbd5e1;
-            max-width: 650px;
-            margin: 0 auto;
-            font-weight: 300;
+            margin: 0;
+            padding: 40px 20px;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 12px solid var(--pink-primary);
         }
 
-        .section {
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-            margin-bottom: 35px;
-            border: 1px solid var(--border);
+        h1 {
+            color: var(--gray-dark);
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--gray-medium);
+            font-size: 18px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #e0e0e0;
         }
 
         h2 {
-            color: var(--primary);
-            font-size: 1.7rem;
-            font-weight: 700;
-            margin-bottom: 25px;
-            border-left: 6px solid var(--accent);
-            padding-left: 15px;
+            color: var(--pink-primary);
+            font-size: 22px;
+            margin-top: 40px;
             display: flex;
             align-items: center;
         }
 
-        p {
-            margin-bottom: 20px;
-            font-size: 1.05rem;
+        .highlight {
+            background-color: var(--pink-light);
+            color: var(--pink-hover);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
         }
 
         .info-box {
-            background-color: var(--info-bg);
-            border-left: 4px solid var(--info-border);
+            background: var(--gray-bg);
             padding: 20px;
-            border-radius: 0 12px 12px 0;
-            margin-bottom: 25px;
+            border-left: 5px solid var(--pink-primary);
+            border-radius: 0 10px 10px 0;
+            transition: transform 0.3s ease;
+            margin-bottom: 15px;
+        }
+        .info-box:hover {
+            transform: translateX(10px);
         }
 
-        .info-box h4 {
-            color: #1d4ed8;
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .grid {
+        /* --- FLIP CARDS (Hover) --- */
+        .grid-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 25px;
-        }
-
-        .card {
-            background: #f1f5f9;
-            padding: 25px;
-            border-radius: 12px;
-            border-top: 4px solid var(--primary);
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-        }
-
-        .card.accent-card {
-            border-top-color: var(--accent);
-        }
-
-        .card.blue-card {
-            border-top-color: var(--info-border);
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            color: var(--primary);
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .card p {
-            font-size: 0.95rem;
-            color: var(--text-light);
-            margin-bottom: 0;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-            margin-top: 25px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 1rem;
-            text-align: left;
-        }
-
-        th, td {
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            background-color: var(--primary-light);
-            color: white;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f8fafc;
-        }
-
-        .rules-list {
-            list-style-type: none;
+            gap: 20px;
             margin-top: 20px;
         }
 
-        .rules-list li {
+        .flip-card {
+            background-color: transparent;
+            height: 280px; /* เพิ่มความสูงการ์ดเพื่อรองรับข้อความเต็ม */
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
             position: relative;
-            padding-left: 35px;
-            margin-bottom: 20px;
-            font-size: 1.05rem;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
 
-        .rules-list li strong {
-            color: var(--primary);
-            display: block;
-            font-size: 1.1rem;
-            margin-bottom: 4px;
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
         }
 
-        .rules-list li::before {
-            content: "➔";
+        .flip-card-front, .flip-card-back {
             position: absolute;
-            left: 5px;
-            top: 2px;
-            color: var(--accent);
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-
-        .cta-section {
-            text-align: center;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
-            color: white;
-            padding: 50px 40px;
-            border-radius: 16px;
-            margin-top: 50px;
-            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2);
-        }
-
-        .cta-section h2 {
-            color: white;
-            border: none;
-            padding: 0;
-            font-size: 2rem;
-            margin-bottom: 15px;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
             justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
-        .cta-section p {
-            color: #ffedd5;
-            margin-bottom: 30px;
-            font-size: 1.1rem;
+        .flip-card-front {
+            background-color: var(--pink-light);
+            color: var(--gray-dark);
+            border: 2px solid var(--pink-primary);
         }
 
-        .btn {
-            display: inline-block;
-            background-color: #ffffff;
-            color: var(--accent-hover);
-            padding: 16px 40px;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.15rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        .flip-card-front span {
+            font-size: 50px;
+            margin-bottom: 10px;
         }
 
-        .btn:hover {
-            transform: scale(1.03);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-            background-color: #fffaf7;
+        .flip-card-back {
+            background-color: var(--pink-primary);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: left;
         }
 
-        footer {
+        .flip-card-back strong {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 8px;
             text-align: center;
-            padding: 40px 20px;
-            color: var(--text-light);
-            font-size: 0.95rem;
-            border-top: 1px solid var(--border);
-            margin-top: 80px;
-            background-color: #f1f5f9;
+            color: #ffe6eb;
         }
 
-        @media (max-width: 768px) {
-            .header { padding: 60px 20px; }
-            .header h1 { font-size: 2rem; }
-            .section { padding: 25px; }
-            th, td { padding: 12px 15px; }
+        /* --- ACCORDION (Click) --- */
+        .accordion {
+            background-color: var(--pink-light);
+            color: var(--gray-dark);
+            cursor: pointer;
+            padding: 18px 25px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Sarabun', sans-serif;
+            transition: 0.4s;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .accordion:hover, .active {
+            background-color: var(--pink-primary);
+            color: white;
+        }
+
+        .accordion::after {
+            content: '▼';
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .active::after {
+            content: '▲';
+        }
+
+        .panel {
+            padding: 0 25px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            border-left: 3px solid var(--pink-primary);
+            margin: 0 10px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .panel p, .panel ul {
+            padding: 15px 0;
+            margin: 0;
+        }
+        
+        .panel li {
+            margin-bottom: 10px;
+        }
+
+        /* --- QUIZ BUTTON --- */
+        .quiz-section {
+            margin-top: 50px;
+            padding: 30px;
+            border: 2px dashed var(--pink-primary);
+            border-radius: 15px;
+            text-align: center;
+            background: #fffafa;
+        }
+
+        .quiz-btn {
+            display: inline-block;
+            background-color: var(--pink-primary);
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(212, 140, 158, 0.4);
+        }
+
+        .quiz-btn:hover {
+            background-color: var(--gray-dark);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(74, 74, 74, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 24px; }
+            .grid-cards { grid-template-columns: 1fr; }
+            .flip-card { height: 250px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>คู่มือการออกแบบตารางฝึกวิ่งฮาล์ฟมาราธอน</h1>
-        <p>ก้าวสู่ระยะทาง 21.1 กิโลเมตรอย่างมั่นคง ปลอดภัย และมีประสิทธิภาพ ด้วยการวางแผนซ้อมที่เป็นระบบ</p>
+<div class="container">
+    <h1>ใบความรู้: เตรียมความพร้อมยุววิศวกร</h1>
+    <div class="subtitle">👉 ลองเอาเมาส์ชี้และคลิกเปิดกล่องความรู้ดูสิ! 👈</div>
+
+    <h2>💨 ลมมาจากไหน? (วิทยาศาสตร์ของลม)</h2>
+    <div class="info-box">
+        <p>ลมคือ "พลังงานหมุนเวียน" ที่ไม่มีวันหมดไปจากโลก สาเหตุหลักของการเกิดลมมาจากการที่ดวงอาทิตย์ส่องแสงลงมาบนพื้นโลก ทำให้ <span class="highlight">อุณหภูมิและความกดอากาศในแต่ละพื้นที่แตกต่างกัน</span> อากาศร้อนจะลอยตัวสูงขึ้น และอากาศเย็นจะพัดเข้ามาแทนที่ การเคลื่อนที่ของอากาศนี้เองที่เราเรียกว่า "ลม" ซึ่งถือเป็น <strong>พลังงานจลน์ (Kinetic Energy)</strong> ตามธรรมชาติ</p>
     </div>
 
-    <div class="container">
-        
-        <div class="section">
-            <h2>5 องค์ประกอบสำคัญของตารางฝึก (Core Workouts)</h2>
-            <p>การฝึกซ้อมที่มีประสิทธิภาพไม่ใช่การวิ่งให้เร็วหรือไกลที่สุดในทุกๆ วัน แต่เป็นการผสมผสานรูปแบบการซ้อมที่หลากหลายเพื่อสร้างความทนทานและความแข็งแกร่งควบคู่กันไป</p>
-            
-            <div class="grid">
-                <div class="card">
-                    <h3>1. Easy Run (วิ่งสบาย / โซน 2)</h3>
-                    <p>วิ่งในระดับความเหนื่อยที่ยังพูดคุยได้เป็นประโยค คิดเป็น 70-80% ของระยะทางรวมต่อสัปดาห์ เพื่อสร้างระบบหายใจและฐานความทนทาน (Aerobic Base)</p>
-                </div>
-                <div class="card">
-                    <h3>2. Long Run (วิ่งยาว)</h3>
-                    <p>หัวใจสำคัญของการจบฮาล์ฟมาราธอน จัดในวันหยุดเพื่อค่อยๆ เพิ่มระยะทางสัปดาห์ละ 1-2 กม. ให้ร่างกายและจิตใจคุ้นเคยกับระยะทางไกล</p>
-                </div>
-                <div class="card">
-                    <h3>3. Speed Work / Tempo</h3>
-                    <p>ซ้อมสัปดาห์ละ 1 วัน เพื่อพัฒนาความเร็วและขยับขีดจำกัดความเหนื่อย (Lactate Threshold) ช่วยให้วิ่งในความเร็วเป้าหมายได้นานขึ้นโดยไม่ล้า</p>
-                </div>
-                <div class="card accent-card">
-                    <h3>4. Strength Training</h3>
-                    <p>การเสริมสร้างกล้ามเนื้อแกนกลางลำตัวและช่วงล่างเพื่อลดอาการบาดเจ็บ สามารถจัดเวลาไปเข้าฟิตเนสเพื่อเล่นเวทเทรนนิ่งหลังเลิกงานได้อย่างสะดวก</p>
-                </div>
-                <div class="card accent-card">
-                    <h3>5. Rest Day (วันพักผ่อน)</h3>
-                    <p>ร่างกายจะซ่อมแซมและแข็งแรงขึ้นในวันที่พักผ่อนอย่างเต็มที่ ควรจัดวันพักอย่างน้อย 1-2 วันต่อสัปดาห์เพื่อหลีกเลี่ยงการ Overlearning หรือบาดเจ็บ</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>เจาะลึกเรื่อง Pace และตัวชี้วัดการวิ่ง (Running Metrics)</h2>
-            <p>วิทยาศาสตร์การกีฬาช่วยให้เราพัฒนาได้อย่างแม่นยำ นี่คือภาษาและตัวเลขสำคัญที่นักวิ่งทุกคนต้องทำความเข้าใจ:</p>
-            
-            <div class="info-box">
-                <h4>⏱️ Pace (เพซ) คืออะไร?</h4>
-                <p>เพซ คือ <strong>เวลาที่ใช้ในการวิ่งระยะทาง 1 กิโลเมตร</strong> มีหน่วยเป็น (นาที : วินาที ต่อกิโลเมตร) เช่น หากวิ่งด้วย "เพซ 6:30" หมายถึง ในระยะทาง 1 กิโลเมตร จะใช้เวลาวิ่งไป 6 นาที 30 วินาที การใช้เพซช่วยให้นักวิ่งคำนวณเวลาเข้าเส้นชัยและเฉลี่ยแรงได้คงที่กว่าการดูความเร็วแบบรถยนต์</p>
-            </div>
-
-            <div class="grid">
-                <div class="card blue-card">
-                    <h3>🏃‍♂️ ระดับของเพซในการซ้อม</h3>
-                    <p><strong>Easy Pace:</strong> วิ่งสบายๆ ช้ากว่าวันแข่ง 1-1.5 นาที เพื่อสะสมระยะ<br>
-                       <strong>Race Pace:</strong> ความเร็วเป้าหมายที่จะรักษาตลอด 21.1 กม.<br>
-                       <strong>Tempo Pace:</strong> เพซเหนื่อยตึงๆ ขยับขีดจำกัดความอึด</p>
-                </div>
-                <div class="card blue-card">
-                    <h3>🔄 Cadence (รอบขา)</h3>
-                    <p>คือจำนวนก้าววิ่งต่อ 1 นาที (หน่วย SPM) นักวิ่งควรตั้งเป้าหมายให้อยู่ที่ประมาณ <strong>170-180 ก้าวต่อนาที</strong> การซอยรอบขาให้ถี่ขึ้นจะช่วยลดแรงกระแทกย้อนกลับสู่หัวเข่าและข้อเท้า ช่วยลดการบาดเจ็บได้ดี</p>
-                </div>
-                <div class="card blue-card">
-                    <h3>❤️ Heart Rate Zones</h3>
-                    <p><strong>Zone 2 (Endurance):</strong> หัวใจเต้น 60-70% เป็นโซนหลักในการซ้อมฮาล์ฟมาราธอน ช่วยสร้างความแข็งแรงให้ปอดและหัวใจ<br>
-                       <strong>Zone 4 (Threshold):</strong> หัวใจเต้น 80-90% ใช้ซ้อมทำความเร็วให้ร่างกายทนกรดแลคติก</p>
-                </div>
-                <div class="card blue-card">
-                    <h3>📊 RPE (ระดับความเหนื่อย)</h3>
-                    <p>ประเมินความเหนื่อยด้วยความรู้สึกของตัวเอง (สเกล 1-10)<br>
-                       <strong>ระดับ 3-4:</strong> เหนื่อยสบาย พูดเป็นประโยคได้ (Easy Run)<br>
-                       <strong>ระดับ 7-8:</strong> เหนื่อยหอบ พูดได้เป็นคำๆ (Tempo Run)</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>ตัวอย่างโครงสร้างตารางซ้อมรายสัปดาห์ (10-12 สัปดาห์)</h2>
-            <p>นี่คือแนวทางการจัดตารางซ้อมใน 1 สัปดาห์ เพื่อให้เห็นภาพการกระจายความหนัก-เบาของการฝึกซ้อมอย่างเหมาะสม</p>
-            
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>วัน</th>
-                            <th>ประเภทการฝึกซ้อม</th>
-                            <th>จุดประสงค์หลัก</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>จันทร์</strong></td>
-                            <td>พัก (Rest Day) หรือ Cross-Training</td>
-                            <td>ฟื้นฟูร่างกายจากการวิ่งยาว / เสริมกล้ามเนื้อส่วนอื่น</td>
-                        </tr>
-                        <tr>
-                            <td><strong>อังคาร</strong></td>
-                            <td>Easy Run (5-8 กม.)</td>
-                            <td>สร้างฐานความทนทานในระดับเบาเบาสบาย</td>
-                        </tr>
-                        <tr>
-                            <td><strong>พุธ</strong></td>
-                            <td>Speed Work / Tempo หรือ Strength Training</td>
-                            <td>เพิ่มความเร็วและสร้างความแข็งแกร่งให้กล้ามเนื้อขา</td>
-                        </tr>
-                        <tr>
-                            <td><strong>พฤหัสบดี</strong></td>
-                            <td>Easy Run (5-8 กม.)</td>
-                            <td>รักษาระดับความฟิตของระบบไหลเวียนโลหิต</td>
-                        </tr>
-                        <tr>
-                            <td><strong>ศุกร์</strong></td>
-                            <td>พัก (Rest Day)</td>
-                            <td>เตรียมสภาพร่างกายให้พร้อมที่สุดก่อนวันวิ่งยาว</td>
-                        </tr>
-                        <tr>
-                            <td><strong>เสาร์</strong></td>
-                            <td>Long Run (เริ่มจาก 8 กม. และทยอยเพิ่มขึ้น)</td>
-                            <td>จำลองวันแข่ง ฝึกความทนทานของร่างกายและจิตใจ</td>
-                        </tr>
-                        <tr>
-                            <td><strong>อาทิตย์</strong></td>
-                            <td>Active Recovery (เดิน หรือ โยคะเบาๆ)</td>
-                            <td>ช่วยคลายกรดแลคติกและยืดเหยียดกล้ามเนื้อล้า</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>กฎเหล็กในการออกแบบตารางฝึกซ้อม</h2>
-            <p>เพื่อการพัฒนาที่ยั่งยืนและปลอดภัย นักวิ่งทุกคนควรยึดหลักเกณฑ์สำคัญ 3 ประการนี้:</p>
-            
-            <ul class="rules-list">
-                <li>
-                    <strong>กฎ 10% (The 10% Rule)</strong>
-                    ไม่เพิ่มระยะทางรวมในแต่ละสัปดาห์เกิน 10% จากสัปดาห์ก่อนหน้า เพื่อให้ข้อต่อและกล้ามเนื้อค่อยๆ ปรับตัว
-                </li>
-                <li>
-                    <strong>ซ้อมแผนโภชนาการ (Fueling Strategy)</strong>
-                    ใช้โอกาสในวันวิ่งยาว (Long Run) ทดลองกินเจลพลังงานและเกลือแร่ที่จะใช้จริงในวันแข่ง เพื่อเช็กระบบทางเดินอาหารและป้องกันอาการจุก
-                </li>
-                <li>
-                    <strong>การลดระยะก่อนแข่ง (Tapering)</strong>
-                    ในช่วง 1-2 สัปดาห์สุดท้ายก่อนวันจริง ให้ลดระยะทางรวมลงเพื่อให้ร่างกายได้ฟื้นฟูเต็มที่สะสมความสดชื่นไว้ใช้ในวันแข่ง
-                </li>
-            </ul>
-        </div>
-        
-        <div class="section">
-            <h2>สิ่งที่ควรรู้เพิ่มเติม (Additional Tips for Success)</h2>
-            <p>นอกจากการมีตารางซ้อมที่ดีแล้ว การเตรียมตัวในด้านอื่นๆ ก็ส่งผลต่อความสำเร็จในระยะ 21.1 กิโลเมตรเช่นกัน:</p>
-            
-            <div class="grid">
-                <div class="card">
-                    <h3>💧 การดื่มน้ำ (Hydration)</h3>
-                    <p>อย่ารอให้รู้สึกกระหายน้ำ ค่อยๆ จิบน้ำทุกๆ 2-3 กิโลเมตร หรือทุกจุดรับน้ำ และควรฝึกหยิบแก้วกระดาษดื่มขณะวิ่งในช่วงการซ้อม Long Run</p>
-                </div>
-                <div class="card">
-                    <h3>👟 อุปกรณ์และเสื้อผ้า</h3>
-                    <p><strong>"อย่าลองของใหม่ในวันแข่ง"</strong> ห้ามใส่รองเท้าคู่ใหม่แกะกล่อง หรือเสื้อผ้าที่ไม่เคยใส่ซ้อมไกลๆ ลงแข่งเด็ดขาด เพื่อป้องกันปัญหารองเท้ากัดและรอยเสียดสี (Chafing) ตามข้อพับ</p>
-                </div>
-                <div class="card">
-                    <h3>⏱️ กลยุทธ์การคุมความเร็ว (Pacing)</h3>
-                    <p>ข้อผิดพลาดคลาสสิกคือการ "ออกตัวแรง" ตามฝูงชน ให้วิ่งด้วยเพซ (Pace) ที่ซ้อมมา หรือใช้กลยุทธ์ Negative Split (วิ่งครึ่งหลังให้เร็วกว่าครึ่งแรกเล็กน้อย) จะช่วยให้จบสวยและไม่ทรมาน</p>
-                </div>
-                <div class="card">
-                    <h3>💤 การนอนหลับ (Sleep & Recovery)</h3>
-                    <p>การนอนหลับให้เพียงพอสำคัญมาก โดยเฉพาะ <strong>"คืนก่อนคืนวันแข่ง" (2 คืนก่อนแข่ง)</strong> เพราะคืนก่อนแข่งจริงนักวิ่งส่วนใหญ่มักจะตื่นเต้นจนหลับๆ ตื่นๆ อยู่แล้ว</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="cta-section">
-            <h2>พร้อมทดสอบความเข้าใจของคุณหรือยัง?</h2>
-            <p>หลังจากได้เรียนรู้หลักการออกแบบตารางฝึกและตัวชี้วัดการวิ่งแล้ว มาลองทำแบบฝึกหัดเพื่อวัดระดับความเข้าใจกัน!</p>
-            <a href="https://share.gemini.google/UkbQCxSixgcE" target="_blank" class="btn">เริ่มทำแบบฝึกหัดทบทวนความรู้</a>
-        </div>
-
+    <h2>⚙️ หลักการทำงาน (การเปลี่ยนรูปพลังงาน)</h2>
+    <div class="info-box">
+        <p>หน้าที่หลักของกังหันลม คือการดึงพลังงานจากธรรมชาติมาแปลงเป็นไฟฟ้าที่ใช้งานได้ โดยมีลำดับดังนี้:</p>
+        <ol style="margin-top: 10px;">
+            <li><strong>พลังงานจลน์ (Kinetic Energy):</strong> ลมพัดมาปะทะกังหัน</li>
+            <li><strong>พลังงานกล (Mechanical Energy):</strong> ใบพัดเกิดการหมุน</li>
+            <li><strong>พลังงานไฟฟ้า (Electrical Energy):</strong> การหมุนถูกส่งต่อไปปั่นเครื่องกำเนิดไฟฟ้า (ไดนาโม) เพื่อสร้างกระแสไฟ</li>
+        </ol>
     </div>
 
-    <footer>
-        <p>© 2026 คู่มือการออกแบบตารางฝึกวิ่งฮาล์ฟมาราธอนสากล • สนับสนุนการวิ่งอย่างปลอดภัยและสุขภาพดี</p>
-    </footer>
+    <h2>🏗️ 6 ส่วนประกอบสำคัญ (เอาเมาส์ชี้การ์ดเพื่ออ่านข้อมูล)</h2>
+    <div class="grid-cards">
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span>🗼</span>
+                    <h3>สถานที่ตั้งและเสา<br>(Tower)</h3>
+                </div>
+                <div class="flip-card-back">
+                    <strong>สถานที่ตั้งและเสา</strong>
+                    ยิ่งอยู่สูง ลมยิ่งพัดแรงและสม่ำเสมอ กังหันลมจึงมักถูกตั้งไว้บนเสาสูงๆ หรือบนดาดฟ้าตึกที่ไม่มีต้นไม้และอาคารอื่นบดบัง
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span>🚁</span>
+                    <h3>ใบพัด<br>(Rotor Blades)</h3>
+                </div>
+                <div class="flip-card-back">
+                    <strong>ใบพัดกังหัน</strong>
+                    ใช้หลักอากาศพลศาสตร์แบบปีกเครื่องบิน นิยมใช้แบบ "3 ใบพัด" เพราะลดแรงต้านอากาศได้ดีที่สุด วัสดุคือไฟเบอร์กลาสผสมเรซิน ที่น้ำหนักเบาและทนพายุ
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span>⚙️</span>
+                    <h3>กล่องเกียร์<br>(Gearbox)</h3>
+                </div>
+                <div class="flip-card-back">
+                    <strong>กล่องเกียร์</strong>
+                    ใบพัดกังหันมักจะหมุนช้า แต่เครื่องกำเนิดไฟฟ้าต้องการความเร็วสูงมาก วิศวกรจึงต้องใส่กล่องเกียร์เพื่อ "ทดรอบ" ให้เร็วขึ้น
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span>🧭</span>
+                    <h3>ระบบหันลม<br>(Yaw System)</h3>
+                </div>
+                <div class="flip-card-back">
+                    <strong>ระบบหันรับลม</strong>
+                    มอเตอร์อัจฉริยะใต้คอกังหัน คอยรับข้อมูลจากเซ็นเซอร์เพื่อหมุนหน้ากังหันให้ตั้งฉากรับลมเต็มๆ อยู่เสมอ
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span>🛡️</span>
+                    <h3>ระบบความปลอดภัย<br>(Safety System)</h3>
+                </div>
+                <div class="flip-card-back">
+                    <strong>ระบบความปลอดภัย</strong>
+                    เมื่อลมแรงเกินไป ระบบจะสั่งให้บิดปรับมุมใบพัดขนานกับลม (Pitching) เพื่อลดแรงปะทะ และใช้เบรกหยุดการหมุนป้องกันการพังทลาย
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span>⚡</span>
+                    <h3>ไดนาโม & อินเวอร์เตอร์</h3>
+                </div>
+                <div class="flip-card-back">
+                    <strong>ระบบผลิตกระแสไฟ</strong>
+                    ไดนาโมจะผลิตไฟออกมา แต่ไฟมักจะเป็นกระแสสลับที่แรงดันไม่นิ่ง จึงต้องผ่าน "อินเวอร์เตอร์" เพื่อปรับสภาพไฟให้เสถียรที่ 50 Hz ก่อนส่งเข้าใช้งาน
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2>🔢 ข้อมูลเจาะลึกวิศวกรรม (คลิกที่แถบด้านล่าง)</h2>
+
+    <button class="accordion">📐 คณิตศาสตร์และฟิสิกส์ของกังหันลม</button>
+    <div class="panel">
+        <ul>
+            <li><strong>พื้นที่รับลม (Swept Area):</strong> ใบพัดที่หมุนจะกวาดอากาศเป็นรูปวงกลม เราสามารถหาพื้นที่รับลมได้จากสูตรคณิตศาสตร์ <strong>A = &pi;r&sup2;</strong> (โดย r คือความยาวของใบพัด)</li>
+            <li><strong>ความเร็วลมคือหัวใจสำคัญ:</strong> พลังงานที่กังหันดึงมาได้ จะแปรผันตาม <span class="highlight">ความเร็วลมยกกำลังสาม (v&sup3;)</span> หมายความว่า ถ้าลมพัดแรงขึ้น 2 เท่า พลังงานที่ได้จะเพิ่มขึ้นถึง 2&sup3; (2 x 2 x 2) = <strong>8 เท่า!</strong></li>
+            <li><strong>กฎของเบตซ์ (Betz Limit):</strong> ตามกฎฟิสิกส์ ไม่มีกังหันลมรูปแบบใดในโลกที่จะสกัดพลังงานจากลมได้ 100% นักฟิสิกส์พิสูจน์แล้วว่า ขีดจำกัดสูงสุดที่เราดึงพลังงานกลจากลมมาได้คือ <strong>59.3%</strong> เท่านั้น</li>
+        </ul>
+    </div>
+
+    <button class="accordion">🌍 การประเมินความคุ้มค่าและสิ่งแวดล้อม</button>
+    <div class="panel">
+        <ul>
+            <li><strong>การคำนวณค่าไฟ:</strong> พลังงานไฟฟ้ามีหน่วยเป็น "กิโลวัตต์-ชั่วโมง (kWh)" หรือที่เราเรียกกันว่า "หน่วย" <br>
+            <em>สูตร: พลังงานไฟฟ้า (หน่วย) = กำลังไฟฟ้า (kW) x เวลาที่ใช้งาน (ชั่วโมง)</em></li>
+            <li><strong>ความยั่งยืน (Sustainability):</strong> พลังงานลมเป็นพลังงานสะอาด ทุกๆ กิโลวัตต์ที่กังหันลมผลิตได้ จะช่วยลดการเผาไหม้ถ่านหิน จึงช่วยลดการปล่อยก๊าซคาร์บอนไดออกไซด์ (CO&sub2;) ซึ่งเป็นต้นเหตุของภาวะโลกร้อนได้โดยตรง</li>
+        </ul>
+    </div>
+
+    <div class="quiz-section">
+        <h3>🎯 พร้อมหรือยัง วิศวกรน้อย?</h3>
+        <p style="color: var(--gray-medium);">เมื่ออ่านข้อมูลและกดเล่นจนเข้าใจแล้ว มาร่วมกันทำภารกิจจำลองการสร้างกังหันลมให้โรงเรียนของเรากันเถอะ!</p>
+        <a href="https://share.gemini.google/p8h99Tuv2EYN" target="_blank" class="quiz-btn">คลิกที่นี่เพื่อทำแบบทดสอบ (แบบฝึกหัด)</a>
+    </div>
+
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("accordion");
+    for (var i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        });
+    }
+</script>
 
 </body>
 </html>
